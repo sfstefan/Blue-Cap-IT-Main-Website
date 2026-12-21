@@ -100,6 +100,19 @@ scheduled and published posts. See the social-media workflow notes.
 
 ---
 
+## Meter demo campaign gift mockups
+
+Vendor order-page mockups of the campaign gifts with the Blue Cap IT logo, supplied by Scott
+in December 2026 (background removed). Product designs and the Owala and YETI names belong
+to their makers; check each brand's rules for promotional use before relying on these long term.
+
+| File | Notes |
+|---|---|
+| `public/meter/gift-owala-bottle.webp` | Owala FreeSip Sway 30oz mockup from the vendor order page, 318×818 |
+| `public/meter/gift-yeti-bottle.webp` | YETI bottle mockup from the vendor order page, 195×629 |
+
+---
+
 ## Known gaps
 
 - **The remaining ~23 stock photos in `public/images/`** are recorded in commit messages

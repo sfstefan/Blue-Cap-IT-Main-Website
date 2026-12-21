@@ -1,0 +1,85 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { Icon } from 'astro-icon/components';
+
+// The Calendly booking page for the Meter demo campaign.
+const calendlyUrl = 'https://calendly.com/bluecapit/meter-demo-with-blue-cap-it';
+---
+<MainLayout ogImage="/meter/dashboard-network.webp" title="Book a Meter Demo | Blue Cap IT" description="See Meter's network as a service in a 30-minute demo with Blue Cap IT. Qualified businesses choose an Owala bottle, YETI bottle or YETI tumbler.">
+  <div class="inner-hero">
+    <div class="section-inner">
+      <div class="crumbs"><a href="index.html">Home</a> <span>/</span> <a href="meter.html">Networking</a> <span>/</span> Book a Demo</div>
+      <div class="section-label">In Partnership with Meter</div>
+      <h1>Your network, <span class="grad">without the headaches.</span></h1>
+      <p class="section-sub">Meter designs, installs and runs your entire network for one monthly fee, so your team never has to think about it. Book a 30-minute demo with Scott Stefan of Blue Cap IT and a Meter specialist.</p>
+      <div style="margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap;align-items:center;">
+        <a href="#book" class="btn-primary">Book Your Demo</a>
+        <img src="/meter/Meter-purple.webp" alt="Meter" style="height:44px;width:auto;" width="1600" height="600" />
+      </div>
+    </div>
+  </div>
+
+  <!-- WHAT METER COVERS + GIFT -->
+  <section>
+    <div class="section-inner">
+      <div class="why-grid" style="margin-top:0;align-items:start;">
+        <div>
+          <div class="section-label">What Meter Covers</div>
+          <h2>One partner. <span class="grad">One monthly bill.</span></h2>
+          <ul class="why-list" style="margin-top:1.5rem;">
+            <li class="why-item">
+              <div class="why-icon"><Icon name="lucide:layers" /></div>
+              <div><h4>Hardware, design, install and support</h4><p>Everything your network needs, in one monthly fee.</p></div>
+            </li>
+            <li class="why-item">
+              <div class="why-icon"><Icon name="lucide:shield-check" /></div>
+              <div><h4>Wi-Fi, switching, firewall and security</h4><p>Monitored for you around the clock.</p></div>
+            </li>
+            <li class="why-item">
+              <div class="why-icon"><Icon name="lucide:globe" /></div>
+              <div><h4>Your internet provider, managed</h4><p>Hardware refreshes are included, so the network never ages out.</p></div>
+            </li>
+          </ul>
+          <p style="margin-top:1.5rem;"><a href="meter.html">Learn more about Meter →</a></p>
+        </div>
+        <div class="product-card" style="display:flex;gap:1.5rem;align-items:center;">
+          <div style="display:flex;gap:0.75rem;align-items:flex-end;flex-shrink:0;">
+            <img src="/meter/gift-owala-bottle.webp" alt="Owala bottle with the Blue Cap IT logo" style="height:190px;width:auto;" loading="lazy" decoding="async" />
+            <img src="/meter/gift-yeti-bottle.webp" alt="YETI bottle with the Blue Cap IT logo" style="height:190px;width:auto;" loading="lazy" decoding="async" />
+          </div>
+          <div>
+            <h3>Choose your gift</h3>
+            <p>An Owala® bottle, YETI® bottle or YETI® tumbler when your qualified business completes a Meter demo. While supplies last.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="book" style="background:var(--surface);">
+    <div class="section-inner">
+      <div style="text-align:center;max-width:640px;margin:0 auto 1.5rem;">
+        <div class="section-label">Book a Demo</div>
+        <h2>Pick a time that <span class="grad">works for you</span></h2>
+        <p class="section-sub" style="margin:0.8rem auto 0;text-align:center;">Thirty minutes, by video. A few quick questions help us tailor the demo to your sites.</p>
+      </div>
+      <div class="calendly-inline-widget" data-url={`${calendlyUrl}?hide_gdpr_banner=1`} style="min-width:320px;height:760px;background:#fff;border-radius:0.75rem;"></div>
+      <p class="section-sub" style="text-align:center;margin:1.25rem auto 0;">Prefer to talk first? Call Scott at <a href="tel:4108584031">(410) 858-4031</a> or email <a href="mailto:scott.stefan@bluecapit.com">scott.stefan@bluecapit.com</a>.</p>
+      <p style="text-align:center;font-size:0.8rem;color:var(--text-muted);max-width:720px;margin:1.5rem auto 0;">For qualified businesses with an office network and a decision-maker at the demo. One gift per company, while supplies last, where permitted.</p>
+    </div>
+  </section>
+
+  <!-- Calendly booking widget -->
+  <script is:inline src="https://assets.calendly.com/assets/external/widget.js" async></script>
+  <!-- When a booking is completed, send the visitor to the thank-you page -->
+  <script is:inline>
+    window.addEventListener('message', function (e) {
+      if (e.origin === 'https://calendly.com' && e.data && e.data.event === 'calendly.event_scheduled') {
+        window.location.href = '/meter-demo-thanks';
+      }
+    });
+  </script>
+
+  <!-- POSTALYTICS TRACKING CODE: paste the snippet from your Postalytics account here -->
+</MainLayout>
